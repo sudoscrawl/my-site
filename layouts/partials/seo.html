@@ -1,0 +1,103 @@
+{{- $title := cond .IsHome site.Title (printf "%s — %s" .Title site.Title) -}}
+{{- $desc := .Description | default (.Summary | plainify | chomp) | default site.Params.description -}}
+{{- $localeParts := split (site.Language.Locale | default "en-US") "-" -}}
+{{- $locale := cond (eq (len $localeParts) 2) (printf "%s_%s" (lower (index $localeParts 0)) (upper (index $localeParts 1))) (replace (site.Language.Locale | default "en-US") "-" "_") -}}
+
+{{- $ogImage := "" -}}
+{{- with .Params.image -}}
+  {{- with resources.Get . -}}
+    {{- $ogImage = .Permalink -}}
+  {{- else -}}
+    {{- $ogImage = . | absURL -}}
+  {{- end -}}
+{{- else -}}
+  {{- with site.Params.ogImage -}}
+    {{- with resources.Get . -}}
+      {{- $ogImage = .Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<meta name="description" content="{{ $desc }}" />
+{{- with site.Params.keywords }}
+  <meta name="keywords" content="{{ delimit . ", " }}" />
+{{- end }}
+<meta name="author" content="{{ site.Params.author }}" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#090907" />
+<link rel="canonical" href="{{ .Permalink }}" />
+
+{{- with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ $title }}" href="{{ .Permalink }}" />
+{{- end }}
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="{{ site.Title }}" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $desc }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:locale" content="{{ $locale }}" />
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+{{- with $ogImage }}
+  <meta property="og:image" content="{{ . }}" />
+  <meta property="og:image:alt" content="{{ $title }}" />
+{{- end }}
+{{- if .IsPage }}
+  <meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}" />
+  <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />
+  <meta property="article:author" content="{{ site.Params.author }}" />
+  {{- with .Params.category }}
+    <meta property="article:section" content="{{ . }}" />
+  {{- end }}
+{{- end }}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="{{ if .Params.image }}summary_large_image{{ else }}summary{{ end }}" />
+{{- with site.Params.twitter }}
+  <meta name="twitter:site" content="{{ . }}" />
+  <meta name="twitter:creator" content="{{ . }}" />
+{{- end }}
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+{{- with $ogImage }}
+  <meta name="twitter:image" content="{{ . }}" />
+{{- end }}
+
+<!-- Structured Data (JSON-LD) -->
+{{- if .IsHome -}}
+  {{- $sameAs := slice -}}
+  {{- range hugo.Data.profile.links -}}
+    {{- if .external -}}
+      {{- $sameAs = $sameAs | append .url -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $ld := dict
+    "@context" "https://schema.org"
+    "@type" "Person"
+    "name" site.Params.author
+    "url" site.Home.Permalink
+    "description" $desc
+    "email" (printf "mailto:%s" site.Params.email)
+    "sameAs" $sameAs
+  -}}
+  {{- with $ogImage -}}
+    {{- $ld = merge $ld (dict "image" .) -}}
+  {{- end -}}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else if .IsPage -}}
+  {{- $ld := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $desc
+    "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "author" (dict "@type" "Person" "name" site.Params.author "url" site.Home.Permalink)
+  -}}
+  {{- with $ogImage -}}
+    {{- $ld = merge $ld (dict "image" .) -}}
+  {{- end -}}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end -}}

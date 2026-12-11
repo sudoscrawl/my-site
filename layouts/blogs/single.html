@@ -1,0 +1,33 @@
+{{ define "main" }}
+  <nav class="post-nav" aria-label="Breadcrumb">
+    <div>
+      <a href="{{ site.Home.RelPermalink }}">← {{ site.Params.author | lower }}</a>
+      <span class="sep">/</span>
+      <a href="{{ .CurrentSection.RelPermalink }}">all posts</a>
+    </div>
+    {{ partial "theme-toggle.html" . }}
+  </nav>
+
+  <article>
+    <header class="post-header">
+      <h1 class="post-headline">{{ .Title }}</h1>
+      <p class="post-meta">
+        {{ .Date.Format "January 2, 2006" }} · {{ .ReadingTime }} min read
+        {{- with .Params.category }} · {{ . }}{{- end }}
+      </p>
+    </header>
+
+    <div class="post-body">
+      {{ .Content }}
+    </div>
+
+    <footer class="post-footer">
+      <div>
+        <a href="{{ site.Home.RelPermalink }}">← home</a>
+        <span class="sep">/</span>
+        <a href="{{ .CurrentSection.RelPermalink }}">all posts</a>
+      </div>
+      <span>Questions or feedback? <a href="mailto:{{ site.Params.email }}">Email me</a></span>
+    </footer>
+  </article>
+{{ end }}

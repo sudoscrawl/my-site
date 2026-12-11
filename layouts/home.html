@@ -1,0 +1,101 @@
+{{ define "main" }}
+  {{- $profile := hugo.Data.profile -}}
+  <header class="header">
+    <div class="header-top">
+      <h1 class="title">{{ site.Params.author }}</h1>
+      {{ partial "theme-toggle.html" . }}
+    </div>
+    {{- with site.Params.subtitle }}
+      <p class="subtitle">{{ . }}</p>
+    {{- end }}
+    {{- with $profile.links }}
+      <p class="links">
+        {{- range $i, $link := . -}}
+          {{- if $i }}<span class="sep">/</span>{{ end -}}
+          <a href="{{ $link.url }}"{{ if $link.external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $link.label }}</a>
+        {{- end -}}
+      </p>
+    {{- end }}
+  </header>
+
+  {{- with $profile.about }}
+    <section class="section">
+      <h2>About</h2>
+      {{- range . }}
+        <p>{{ . }}</p>
+      {{- end }}
+    </section>
+  {{- end }}
+
+  <section class="section">
+    <h2>Writing</h2>
+    {{- $posts := first 5 (where site.RegularPages "Section" "blogs").ByDate.Reverse -}}
+    {{- if $posts }}
+      <ul class="entry-list">
+        {{- range $posts }}
+          <li class="entry-item">
+            <div class="entry-header">
+              <a href="{{ .RelPermalink }}" class="entry-title">{{ .Title }}</a>
+              <span class="entry-meta">{{ .Date.Format "Jan 2006" }} · {{ .ReadingTime }} min</span>
+            </div>
+            {{- with (.Description | default (.Summary | plainify)) }}
+              <p class="entry-desc">{{ . }}</p>
+            {{- end }}
+          </li>
+        {{- end }}
+      </ul>
+    {{- else }}
+      <p>No posts published yet.</p>
+    {{- end }}
+    {{- with site.GetPage "/blogs" }}
+      <p class="view-all"><a href="{{ .RelPermalink }}">all posts →</a></p>
+    {{- end }}
+  </section>
+
+  {{- with $profile.projects }}
+    <section class="section">
+      <h2>Projects</h2>
+      <ul class="entry-list">
+        {{- range . }}
+          <li class="entry-item">
+            <div class="entry-header">
+              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer" class="project-title">{{ .title }}</a>
+              <span class="entry-meta">{{ .meta }}</span>
+            </div>
+            <p class="entry-desc">{{ .description }}</p>
+          </li>
+        {{- end }}
+      </ul>
+    </section>
+  {{- end }}
+
+  {{- with $profile.education }}
+    <section class="section">
+      <h2>Education</h2>
+      <ul class="entry-list">
+        {{- range . }}
+          <li class="entry-item">
+            <div class="entry-header">
+              <span class="entry-title">{{ .title }}</span>
+              <span class="entry-meta">{{ .meta }}</span>
+            </div>
+            {{- with .institution }}
+              <p class="entry-subtitle">{{ . }}</p>
+            {{- end }}
+            {{- with .description }}
+              <p class="entry-desc">{{ . }}</p>
+            {{- end }}
+          </li>
+        {{- end }}
+      </ul>
+    </section>
+  {{- end }}
+
+  <section class="section">
+    <h2>Contact</h2>
+    <p>
+      {{ $profile.contact }}
+      <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.
+    </p>
+  </section>
+{{ end }}

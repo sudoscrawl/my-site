@@ -1,0 +1,24 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'Ayush Kumar'
+disableKinds = ['taxonomy', 'term']
+enableRobotsTXT = true
+
+[params]
+  author = 'Ayush Kumar'
+  description = 'Ayush Kumar — Software developer and cybersecurity undergraduate interested in systems programming, low-level security, Linux internals, and minimal tooling.'
+  email = 'ayushkwastaken@gmail.com'
+  subtitle = 'I love to type.'
+  twitter = '@sudoscrawl'
+  ogImage = 'img/profile_picture.png'
+  keywords = ['Ayush Kumar', 'systems programming', 'cybersecurity', 'Linux internals', 'low-level security', 'blog']
+
+[permalinks]
+  [permalinks.page]
+    blogs = '/blogs/:slug/'
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = false

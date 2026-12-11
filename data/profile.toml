@@ -1,0 +1,51 @@
+about = [
+  "Messing around with computers since I was 10. 17 now, and I spend most of my time in front of a terminal window building software and peeling back abstractions.",
+  "Mostly interested in systems programming, low-level security, Linux internals, and building minimalist utilities that stay fast and do one job well."
+]
+
+contact = "Down to talk about tech, security, or anything interesting. Reach me at"
+
+[[links]]
+  label = "github"
+  url = "https://github.com/sudoscrawl"
+  external = true
+
+[[links]]
+  label = "twitter (x)"
+  url = "https://x.com/sudoscrawl"
+  external = true
+
+[[links]]
+  label = "email"
+  url = "mailto:ayushkwastaken@gmail.com"
+  external = false
+
+[[projects]]
+  title = "Carbon"
+  url = "https://github.com/sudoscrawl/carbon"
+  meta = "Python · Discord API"
+  description = "A Discord defense and security bot built to streamline raid mitigation, automated permission auditing, and simplified server administration."
+
+[[projects]]
+  title = "Leadband"
+  url = "https://github.com/sudoscrawl/leadband"
+  meta = "JavaScript · WebExtensions"
+  description = "Lightweight browser extension that collects and stores leads in browser storage with instant export to Excel and CSV."
+
+[[projects]]
+  title = "midnight.nvim"
+  url = "https://github.com/sudoscrawl/midnight.nvim"
+  meta = "Lua · Neovim"
+  description = "A clean, distraction-free VSCode-inspired colorscheme ported to Neovim with tailored highlight groups for Treesitter and LSP."
+
+[[projects]]
+  title = "fly"
+  url = "https://github.com/sudoscrawl/fly"
+  meta = "Python · Typer"
+  description = "A CLI utility that works as a second brain for projects, preserving mental context and notes so you can jump right back into dormant codebases."
+
+[[education]]
+  title = "B.S. in Computer Science & Cybersecurity"
+  institution = "University Name (Placeholder)"
+  meta = "2025 — Present"
+  description = "Coursework focused on systems programming, operating systems, computer architecture, and network security."

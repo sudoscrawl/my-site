@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}" data-theme="dark">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body>
+    <main class="container">
+      {{ block "main" . }}{{ end }}
+      {{ partial "footer.html" . }}
+    </main>
+    {{- with resources.Get "js/theme.js" | minify | fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{- end }}
+  </body>
+</html>
