@@ -1,32 +1,32 @@
 /* ==========================================================================
    Ayush Kumar — Personal Site & Blog
-   Strict two-color zen minimal aesthetic (#090907 & #f0ece0)
+   Strict two-color zen minimal aesthetic (#040403 & #f7f5ef)
    ========================================================================== */
 
 :root,
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #090907;
-  --fg: #f0ece0;
+  --bg: #040403;
+  --fg: #f7f5ef;
 }
 
 html[data-theme="light"] {
   color-scheme: light;
-  --bg: #f0ece0;
-  --fg: #090907;
+  --bg: #f7f5ef;
+  --fg: #040403;
 }
 
 :root {
   --text-main: var(--fg);
-  --text-body: color-mix(in srgb, var(--fg) 88%, var(--bg));
-  --text-muted: color-mix(in srgb, var(--fg) 66%, var(--bg));
-  --text-subtle: color-mix(in srgb, var(--fg) 48%, var(--bg));
-  --border-color: color-mix(in srgb, var(--fg) 14%, var(--bg));
+  --text-body: color-mix(in srgb, var(--fg) 92%, var(--bg));
+  --text-muted: color-mix(in srgb, var(--fg) 72%, var(--bg));
+  --text-subtle: color-mix(in srgb, var(--fg) 54%, var(--bg));
+  --border-color: color-mix(in srgb, var(--fg) 16%, var(--bg));
   --border-hover: var(--fg);
-  --link-underline: color-mix(in srgb, var(--fg) 26%, var(--bg));
+  --link-underline: color-mix(in srgb, var(--fg) 32%, var(--bg));
   --bg-code: color-mix(in srgb, var(--fg) 5%, var(--bg));
-  --sep-color: color-mix(in srgb, var(--fg) 28%, var(--bg));
-  --selection-bg: color-mix(in srgb, var(--fg) 16%, var(--bg));
+  --sep-color: color-mix(in srgb, var(--fg) 32%, var(--bg));
+  --selection-bg: color-mix(in srgb, var(--fg) 18%, var(--bg));
   --selection-color: var(--fg);
 
   --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;

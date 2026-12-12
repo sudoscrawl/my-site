@@ -1,9 +1,9 @@
 about = [
-  "Messing around with computers since I was 10. 17 now, and I spend most of my time in front of a terminal window building software and peeling back abstractions.",
-  "Mostly interested in systems programming, low-level security, Linux internals, and building minimalist utilities that stay fast and do one job well."
+  "Hi, I am Ayush. I am 18 years old and I have been into computers and building software since I was 10. I like making things that feel clean, fast and effortless to use, I use arch btw. I try to live that way too.",
+  "In my free time, I just read, watch videos, or put on a movie about whatever I find interesting."
 ]
 
-contact = "Down to talk about tech, security, or anything interesting. Reach me at"
+contact = "Down to talk about anything interesting. Reach me at"
 
 [[links]]
   label = "github"
@@ -16,6 +16,11 @@ contact = "Down to talk about tech, security, or anything interesting. Reach me 
   external = true
 
 [[links]]
+  label = "codeforces"
+  url = "https://codeforces.com/profile/sudoscrawl"
+  external = true
+
+[[links]]
   label = "email"
   url = "mailto:ayushkwastaken@gmail.com"
   external = false
@@ -23,29 +28,33 @@ contact = "Down to talk about tech, security, or anything interesting. Reach me 
 [[projects]]
   title = "Carbon"
   url = "https://github.com/sudoscrawl/carbon"
-  meta = "Python · Discord API"
-  description = "A Discord defense and security bot built to streamline raid mitigation, automated permission auditing, and simplified server administration."
+  meta = "Python · Postgres"
+  description = "A Discord bot which is meant to be as efficient as the major ones like dyno, mee6 etc. while being simple and effortless to use."
 
 [[projects]]
   title = "Leadband"
   url = "https://github.com/sudoscrawl/leadband"
-  meta = "JavaScript · WebExtensions"
-  description = "Lightweight browser extension that collects and stores leads in browser storage with instant export to Excel and CSV."
+  meta = "JavaScript"
+  description = "Lightweight browser extension that collects and stores leads in browser storage with option to export to Excel."
 
 [[projects]]
   title = "midnight.nvim"
   url = "https://github.com/sudoscrawl/midnight.nvim"
-  meta = "Lua · Neovim"
-  description = "A clean, distraction-free VSCode-inspired colorscheme ported to Neovim with tailored highlight groups for Treesitter and LSP."
+  meta = "Lua · Neovim Plugin"
+  description = "Ported a VS Code theme to Neovim, because I liked it."
 
 [[projects]]
   title = "fly"
   url = "https://github.com/sudoscrawl/fly"
   meta = "Python · Typer"
-  description = "A CLI utility that works as a second brain for projects, preserving mental context and notes so you can jump right back into dormant codebases."
+  description = "A cli tool, meant to be a context recovery tool for developers"
 
 [[education]]
-  title = "B.S. in Computer Science & Cybersecurity"
-  institution = "University Name (Placeholder)"
-  meta = "2025 — Present"
-  description = "Coursework focused on systems programming, operating systems, computer architecture, and network security."
+  title = "Bachelors in Cybersecurity"
+  institution = "Indian Institute of Technology, Kanpur"
+  meta = "2026 — Present"
+
+[[education]]
+  title = "Schooling"
+  institution = "Prabhu Dayal Public School, Shalimar Bagh, Delhi"
+  meta = "2012 — 2026"

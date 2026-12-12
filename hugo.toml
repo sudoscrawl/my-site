@@ -1,4 +1,4 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://ayushk.me/'
 locale = 'en-us'
 title = 'Ayush Kumar'
 disableKinds = ['taxonomy', 'term']
@@ -6,12 +6,12 @@ enableRobotsTXT = true
 
 [params]
   author = 'Ayush Kumar'
-  description = 'Ayush Kumar — Software developer and cybersecurity undergraduate interested in systems programming, low-level security, Linux internals, and minimal tooling.'
+  description = 'Hi, I am Ayush, I am a programmer. This is my personal site.'
   email = 'ayushkwastaken@gmail.com'
-  subtitle = 'I love to type.'
+  subtitle = 'Just a monkey with a plan'
   twitter = '@sudoscrawl'
   ogImage = 'img/profile_picture.png'
-  keywords = ['Ayush Kumar', 'systems programming', 'cybersecurity', 'Linux internals', 'low-level security', 'blog']
+  keywords = ['Ayush Kumar', 'sudoscrawl', 'ayush kumar iit kanpur', 'ayush kumar cybersecurity']
 
 [permalinks]
   [permalinks.page]

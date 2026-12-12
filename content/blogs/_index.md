@@ -1,4 +1,4 @@
 +++
-title = 'Writing'
-description = 'Notes, deep dives, and thoughts on systems, security, and low-level code.'
+title = 'Notes'
+description = 'Just whatever comes to my mind.'
 +++
