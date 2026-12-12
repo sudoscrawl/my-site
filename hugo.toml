@@ -7,7 +7,7 @@ enableRobotsTXT = true
 [params]
   author = 'Ayush Kumar'
   description = 'Hi, I am Ayush, I am a programmer. This is my personal site.'
-  email = 'ayushkwastaken@gmail.com'
+  email = 'hello@ayushk.me'
   subtitle = 'Just a monkey with a plan'
   twitter = '@sudoscrawl'
   ogImage = 'img/profile_picture.png'
