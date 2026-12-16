@@ -309,6 +309,13 @@ a:hover {
   margin-bottom: 1.35rem;
 }
 
+.post-body img[src="/images/ai_adoption_graph.webp"] {
+  display: block;
+  width: 90%;
+  height: auto;
+  margin: 0 auto 1.35rem;
+}
+
 .post-body h2 {
   font-size: 1.3rem;
   font-weight: 500;
